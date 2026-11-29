@@ -1,0 +1,258 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#030806">
+<title>MORPHEUS ANONYMOUS | Central de Denúncias</title>
+<style>
+:root {
+  --green:#00ff83;
+  --dark:#030806;
+  --panel:#0a1510;
+  --line:#145b36;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:radial-gradient(ellipse at top,#102b1b,#030806 65%);
+  color:#eafff0;
+  font-family:Arial,sans-serif;
+}
+header {
+  text-align:center;
+  padding:30px 15px;
+  border-bottom:1px solid var(--line);
+}
+.brand {
+  width:180px;height:150px;
+  margin:auto auto 15px;
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--green);
+  border-radius:18px;
+  background:linear-gradient(145deg,#183d27,#020403);
+  box-shadow:0 0 25px #00ff8040;
+  font-size:55px;
+}
+.brand img {
+  max-width:100%;max-height:100%;
+  object-fit:contain;border-radius:15px;
+}
+h1 {
+  color:var(--green);
+  font-size:clamp(23px,5vw,36px);
+  letter-spacing:3px;
+  text-shadow:0 0 15px #00ff8066;
+}
+.subtitle {color:#a8c2b1;letter-spacing:2px}
+main {width:min(760px,93%);margin:25px auto}
+.panel {
+  background:linear-gradient(145deg,#0d1b12,#07100b);
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:22px;
+  margin-bottom:20px;
+  box-shadow:0 0 22px #00ff8010;
+}
+h2 {color:var(--green);margin-top:0}
+label {display:block;margin:16px 0 7px;font-weight:bold}
+input,select,textarea {
+  width:100%;padding:13px;
+  background:#020604;color:white;
+  border:1px solid #28583b;
+  border-radius:8px;font-size:16px;
+}
+textarea {min-height:120px;resize:vertical}
+input:focus,select:focus,textarea:focus {
+  outline:1px solid var(--green);
+  border-color:var(--green);
+}
+button {
+  padding:14px;border:0;border-radius:8px;
+  background:var(--green);color:#001b0b;
+  font-weight:bold;font-size:15px;cursor:pointer;
+}
+button:hover {filter:brightness(1.15)}
+.primary {width:100%;margin-top:20px}
+.secondary {
+  background:#14251a;color:var(--green);
+  border:1px solid var(--green);margin:5px 0;
+}
+.notice {
+  background:#101d15;border-left:3px solid var(--green);
+  padding:13px;border-radius:5px;
+  color:#c3d6c9;font-size:13px;line-height:1.6;
+}
+#status {color:var(--green);line-height:1.5}
+.record {
+  border:1px solid #28583b;
+  padding:12px;border-radius:8px;margin-top:10px;
+  overflow-wrap:anywhere;
+}
+.record small {color:#9db6a5}
+footer {
+  text-align:center;padding:25px;
+  border-top:1px solid var(--line);
+  color:#82988a;font-size:12px;line-height:1.8;
+}
+a {color:var(--green)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <img src="morpheus-banner.png"
+      alt="Brasão Morpheus Anonymous"
+      onerror="this.style.display='none';this.parentElement.innerHTML='☠ 🐦‍⬛ 🐉';">
+  </div>
+  <h1>MORPHEUS ANONYMOUS</h1>
+  <div class="subtitle">CENTRAL DE DENÚNCIAS</div>
+  <p>SEGURANÇA DIGITAL • CONSCIENTIZAÇÃO • PROTEÇÃO</p>
+</header>
+
+<main>
+<section class="panel">
+  <h2>Registrar uma denúncia</h2>
+  <p>Informe uma situação suspeita para registro e análise.</p>
+
+  <form id="form">
+    <label for="type">Categoria</label>
+    <select id="type" required>
+      <option value="">Selecione</option>
+      <option>Golpe ou fraude</option>
+      <option>Spam ou mensagens abusivas</option>
+      <option>Perfil falso</option>
+      <option>Link suspeito</option>
+      <option>Propaganda enganosa</option>
+      <option>Outro</option>
+    </select>
+
+    <label for="number">Número relacionado (opcional)</label>
+    <input id="number" type="tel" placeholder="DDD + número">
+
+    <label for="url">Link suspeito (opcional)</label>
+    <input id="url" type="url" placeholder="https://...">
+
+    <label for="details">Descrição dos fatos</label>
+    <textarea id="details" maxlength="2000" required
+      placeholder="Explique o que aconteceu. Não informe senhas ou códigos."></textarea>
+
+    <label>
+      <input id="agree" type="checkbox" required style="width:auto">
+      Confirmo que relatei os fatos de boa-fé.
+    </label>
+
+    <button class="primary" type="submit">REGISTRAR DENÚNCIA</button>
+  </form>
+  <p id="status" role="status"></p>
+</section>
+
+<section class="panel">
+  <h2>Área de registros deste aparelho</h2>
+  <p class="notice">
+    Esta área demonstra os registros guardados somente no navegador
+    em que foram enviados. Não é um painel administrativo seguro
+    e não recebe denúncias de outros visitantes.
+  </p>
+  <button class="secondary" id="showRecords">CONSULTAR REGISTROS LOCAIS</button>
+  <div id="records"></div>
+</section>
+
+<section class="panel">
+  <h2>Orientações importantes</h2>
+  <p>
+    Guarde provas, datas e mensagens. Não confronte suspeitos
+    e não divulgue dados pessoais de terceiros.
+  </p>
+  <p>
+    Para denunciar diretamente uma conta no WhatsApp, utilize
+    as opções do aplicativo ou consulte a
+    <a href="https://faq.whatsapp.com/" target="_blank" rel="noopener">
+      Central de Ajuda oficial
+    </a>.
+  </p>
+  <p class="notice">
+    O projeto é independente. O envio de uma denúncia não garante
+    bloqueio ou suspensão de qualquer conta. As informações devem
+    ser verificadas antes de qualquer providência.
+  </p>
+</section>
+</main>
+
+<footer>
+  MORPHEUS ANONYMOUS<br>
+  CENTRAL DE DENÚNCIAS<br>
+  PROJETO INDEPENDENTE • SEGURANÇA DIGITAL
+</footer>
+
+<script>
+const form = document.getElementById("form");
+const statusBox = document.getElementById("status");
+const recordsBox = document.getElementById("records");
+
+function getRecords() {
+  try {
+    return JSON.parse(localStorage.getItem("morpheus_records") || "[]");
+  } catch {
+    return [];
+  }
+}
+
+form.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const record = {
+    protocolo: "MRP-" + Date.now(),
+    categoria: document.getElementById("type").value,
+    numero: document.getElementById("number").value.trim(),
+    link: document.getElementById("url").value.trim(),
+    descricao: document.getElementById("details").value.trim(),
+    data: new Date().toLocaleString("pt-BR")
+  };
+
+  try {
+    const records = getRecords();
+    records.push(record);
+    localStorage.setItem("morpheus_records", JSON.stringify(records));
+    statusBox.textContent =
+      "Registro de demonstração salvo neste aparelho. Não foi enviado à equipe.";
+    form.reset();
+  } catch {
+    statusBox.textContent = "Não foi possível salvar neste navegador.";
+  }
+});
+
+document.getElementById("showRecords").addEventListener("click", function() {
+  const records = getRecords();
+  recordsBox.replaceChildren();
+
+  if (!records.length) {
+    recordsBox.textContent = "Nenhum registro local encontrado.";
+    return;
+  }
+
+  records.slice().reverse().forEach(record => {
+    const card = document.createElement("div");
+    card.className = "record";
+
+    const title = document.createElement("strong");
+    title.textContent = record.categoria;
+
+    const date = document.createElement("small");
+    date.textContent = " • " + record.data;
+
+    const description = document.createElement("p");
+    description.textContent = record.descricao;
+
+    const protocol = document.createElement("small");
+    protocol.textContent = "Protocolo: " + record.protocolo;
+
+    card.append(title, date, description, protocol);
+    recordsBox.appendChild(card);
+  });
+});
+</script>
+</body>
+</html>
